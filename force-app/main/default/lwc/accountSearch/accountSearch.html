@@ -1,0 +1,49 @@
+<template>
+    <lightning-card title="Search Accounts" icon-name="standard:account">
+        <div class="slds-p-around_medium">
+            <lightning-input label="Account Name" value={name} onchange={handleChange} data-id="name" required></lightning-input>
+            <lightning-input label="Industry" value={industry} onchange={handleChange} data-id="industry" required></lightning-input>
+            <lightning-input label="Rating" value={rating} onchange={handleChange} data-id="rating" required></lightning-input>
+            <br/>
+            <lightning-button label="Search" variant="brand" onclick={handleSearch}></lightning-button>
+        </div>
+
+        <template if:true={accounts}>
+            <lightning-datatable
+             key-field="Id"
+             data={accounts}
+             columns={columns}
+             hide-checkbox-column="true"
+             onrowaction={handleRowAction}>
+</lightning-datatable>
+        </template>
+        <template if:true={selectedAccountId}>
+    <lightning-card title="Edit Account" icon-name="standard:account">
+        <div class="slds-p-around_medium">
+            <lightning-record-edit-form
+                object-api-name="Account"
+                record-id={selectedAccountId}
+                onsuccess={handleEditSuccess}>
+
+                <lightning-messages></lightning-messages>
+
+                <lightning-input-field field-name="Name"></lightning-input-field>
+                <lightning-input-field field-name="Industry"></lightning-input-field>
+                <lightning-input-field field-name="Rating"></lightning-input-field>
+
+                <div class="slds-m-top_medium">
+                    <lightning-button type="submit" label="Save" variant="brand"></lightning-button>
+                    <lightning-button label="Cancel" variant="neutral" onclick={handleCancelEdit}></lightning-button>
+                </div>
+            </lightning-record-edit-form>
+        </div>
+    </lightning-card>
+        </template>
+
+        <template if:true={error}>
+            <p class="slds-text-color_error">{error}</p>
+        </template>
+    </lightning-card>
+</template>
+
+ 
